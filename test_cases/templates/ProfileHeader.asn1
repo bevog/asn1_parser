@@ -1,0 +1,12 @@
+{
+  major-version 2,
+  minor-version 1,
+  profileType "GSMA Profile Package",
+  iccid '8929901012345678905F'H,
+  eUICC-Mandatory-services {
+    usim NULL
+  },
+  eUICC-Mandatory-GFSTEList {
+    {2 23 143 1 2 1}
+  }
+}

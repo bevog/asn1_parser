@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+*.spec.bak
+.idea/
+.vscode/
+*.log
+.DS_Store
+packaging/__pycache__/
+offline_app/__pycache__/
+tests/**/__pycache__/
+
+# Sensitive / local capture logs (keep DER goldens tracked)
+test_cases/_source/
+*.pem
+*.p12
+.env
+.coverage
+htmlcov/
+

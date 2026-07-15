@@ -1,0 +1,121 @@
+{
+  serverSigned1 {
+    transactionId 'ADAE2FA621DFDAB52BA482F31D3943E3'H,
+    euiccChallenge '9B0E1E8BCC5EA05877873978181475AE'H,
+    serverAddress "SECSMSMINIAPP.EASTCOMPEACE.COM",
+    serverChallenge 'D5000324D5148E1DE0C9F3EE3539999A'H
+  },
+  serverSignature1 '032259A484311DC6A5E45CD7FB3D819350660E56878586D98D2D8355C8DB6D689E08011EA1D99DD53331916F280FD4788674012330F6F829F3E0B77A5148E408'H,
+  euiccCiPKIdToBeUsed '81370F5125D0B1D408D4C3B232E6D25E795BEBFB'H,
+  serverCertificate {
+    tbsCertificate {
+      version 2 -- v3 --,
+      serialNumber 15053476121655780163423586359990952512,
+      signature {
+        algorithm {1 2 840 10045 4 3 2}
+      },
+      issuer rdnSequence : {
+        {
+          {
+            type {2 5 4 10} -- id-at-organizationName --,
+            value '47534D204173736F63696174696F6E'H
+          }
+        },
+        {
+          {
+            type {2 5 4 3} -- id-at-commonName --,
+            value '47534D204173736F63696174696F6E202D205253503220526F6F7420434931'H
+          }
+        }
+      },
+      validity {
+        notBefore utcTime : "181004000000Z" -- Thu Oct  4 00:00:00 2018 --,
+        notAfter utcTime : "211003235959Z" -- Sun Oct  3 23:59:59 2021 --
+      },
+      subject rdnSequence : {
+        {
+          {
+            type {2 5 4 6} -- id-at-countryName --,
+            value '434E'H
+          }
+        },
+        {
+          {
+            type {2 5 4 8} -- id-at-stateOrProvinceName --,
+            value '4755414E47444F4E47'H
+          }
+        },
+        {
+          {
+            type {2 5 4 7} -- id-at-localityName --,
+            value '5A4855484149'H
+          }
+        },
+        {
+          {
+            type {2 5 4 11} -- id-at-organizationalUnitName --,
+            value '45617374636F6D706561636520546563686E6F6C6F677920436F2E2C204C74642E'H
+          }
+        },
+        {
+          {
+            type {2 5 4 10} -- id-at-organizationName --,
+            value '45617374636F6D706561636520546563686E6F6C6F677920436F2E2C204C74642E'H
+          }
+        },
+        {
+          {
+            type {2 5 4 3} -- id-at-commonName --,
+            value '534D2D44502B20445061757468'H
+          }
+        }
+      },
+      subjectPublicKeyInfo {
+        algorithm {
+          algorithm {1 2 840 10045 2 1},
+          parameters '2A8648CE3D030107'H
+        },
+        subjectPublicKey '045CCDDFDA3CB59077BCA66C3C9A065BE3CE3598D9B08C93ADEBDBB253E9CD004B80A6C9E89278059493A266ADDD66759722124FC47F229DD687619DE9726602A1'H
+      },
+      extensions {
+        {
+          extnID {2 5 29 32} -- id-ce-certificatePolicies --,
+          critical TRUE,
+          extnValue '300B3009060767811201020104'H
+        },
+        {
+          extnID {2 5 29 31} -- id-ce-cRLDistributionPoints --,
+          extnValue '30443042A040A03E863C687474703A2F2F67736D612D63726C2E73796D617574682E636F6D2F6F66666C696E6563612F67736D612D727370322D726F6F742D6369312E63726C'H
+        },
+        {
+          extnID {2 5 29 15} -- id-ce-keyUsage --,
+          critical TRUE,
+          extnValue '03020780'H
+        },
+        {
+          extnID {2 5 29 14} -- id-ce-subjectKeyIdentifier --,
+          extnValue '041438305F26861ABD6E1630AD7D2CE25AFE0ED3CFE0'H
+        },
+        {
+          extnID {2 5 29 17} -- id-ce-subjectAltName --,
+          extnValue '300B88092B06010401838A1D01'H
+        },
+        {
+          extnID {2 5 29 35} -- id-ce-authorityKeyIdentifier --,
+          extnValue '3016801481370F5125D0B1D408D4C3B232E6D25E795BEBFB'H
+        }
+      }
+    },
+    signatureAlgorithm {
+      algorithm {1 2 840 10045 4 3 2}
+    },
+    signature '30450220066336AC4DD01F214097275606E7EE312C06BCEB0022321E877D8B81EEA42F35022100BBBC8E9C2A1C23BE6472DF356385B05D1E4A4CEA4AD0F5AC44CFB4091DDACBCA'H
+  },
+  ctxParams1 ctxParamsForCommonAuthentication : {
+    matchingId "97CE463BDC574F628B1909005795B777",
+    deviceInfo {
+      tac '35290611'H,
+      deviceCapabilities { }
+    }
+  }
+}

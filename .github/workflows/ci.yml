@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install -e vendor/playHelpers --no-build-isolation
+          pip install -e vendor/tlvPlay --no-build-isolation
+          pip install -e vendor/asn1Play --no-build-isolation
+
+      - name: Run tests
+        shell: pwsh
+        run: python -m pytest tests -v --tb=short

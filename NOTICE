@@ -1,0 +1,13 @@
+ASN1 Play Offline Standalone
+============================
+
+This project vendors and packages:
+
+- asn1Play (https://github.com/impratikjaiswal/asn1Play) — GPL-3.0
+- playHelpers (https://github.com/AmenityPj/playHelpers) — GPL-3.0
+- tlvPlay (https://github.com/impratikjaiswal/tlvPlay) — GPL-3.0
+- pycrate and other Python dependencies per their respective licenses
+
+The offline UI, conversion quiet layer, test_cases corpus, and packaging scripts
+are additional work in this repository and are distributed under GPL-3.0 for
+compatibility with the vendored components.

@@ -1,0 +1,133 @@
+# DER / ASN.1 golden corpus for Profile (SAIP) + RSP (SGP.22).
+# Paths are relative to this test_cases/ directory.
+
+cases:
+  # --- RSP: AuthenticateServer (user goldens vs website) ---
+  - id: auth_server_request_001
+    family: rsp
+    schema: GSMA_SGP_22_v3_1
+    object: AuthenticateServerRequest
+    input: AuthenticateServerRequest_input.txt
+    expected: AuthenticateServerRequest_parsed_result.txt
+    format: der
+    description: AuthenticateServerRequest DER → ASN.1 (website match)
+
+  - id: auth_server_response_001
+    family: rsp
+    schema: GSMA_SGP_22_v3_1
+    object: AuthenticateServerResponse
+    input: AuthenticateServerResponse_input.txt
+    expected: AuthenticateServerResponse_parsed_result.txt
+    format: der
+    description: AuthenticateServerResponse DER → ASN.1 (website match)
+
+  # --- RSP: Store / Update metadata (copied refs into test_cases for stable paths) ---
+  - id: store_metadata_v3_1
+    family: rsp
+    schema: GSMA_SGP_22_v3_1
+    object: StoreMetadataRequest
+    input: rsp/StoreMetadataRequest_v3_1.hex
+    expected: null
+    format: der
+    description: StoreMetadataRequest vendor sample v3_1
+
+  - id: store_metadata_v3_0_0
+    family: rsp
+    schema: GSMA_SGP_22_v3_0_0
+    object: StoreMetadataRequest
+    input: rsp/StoreMetadataRequest_v3_0_0.hex
+    expected: null
+    format: der
+
+  - id: store_metadata_v2_4
+    family: rsp
+    schema: GSMA_SGP_22_v2_4
+    object: StoreMetadataRequest
+    input: rsp/StoreMetadataRequest_v2_4.hex
+    expected: null
+    format: der
+
+  - id: update_metadata_v3_1
+    family: rsp
+    schema: GSMA_SGP_22_v3_1
+    object: UpdateMetadataRequest
+    input: rsp/UpdateMetadataRequest_v3_1.hex
+    expected: null
+    format: der
+
+  - id: certificate_pkix_sgp22
+    family: rsp
+    schema: GSMA_SGP_22_v3_0_0
+    object: Certificate
+    input: rsp/Certificate.hex
+    expected: null
+    format: der
+    description: PKIX Certificate sample used by SGP.22
+
+  # --- Profile (TCA SAIP) ---
+  - id: profile_element_v3_3_1
+    family: profile
+    schema: TCA_EPP_v3_3_1
+    object: ProfileElement
+    input: profile/PROFILE_OPERATIONAL1_v3_3_1.hex
+    expected: null
+    format: der
+
+  - id: profile_element_v3_2
+    family: profile
+    schema: TCA_EPP_v3_2
+    object: ProfileElement
+    input: profile/PROFILE_OPERATIONAL1_v3_2.hex
+    expected: null
+    format: der
+
+  - id: profile_element_v3_1
+    family: profile
+    schema: TCA_EPP_v3_1
+    object: ProfileElement
+    input: profile/PROFILE_OPERATIONAL1_v3_1.hex
+    expected: null
+    format: der
+
+  - id: pe_end_v3_3_1_asn1
+    family: profile
+    schema: TCA_EPP_v3_3_1
+    object: PE_End
+    input: profile/PE_End_v3_3_1.asn1
+    expected: null
+    format: asn1
+    output_format: der
+    description: PE_End ASN.1 encode to DER
+
+# Synthetic ASN.1 templates (encode → decode round-trip) for critical PDUs without external hex.
+# Files live under test_cases/templates/
+synthetic:
+  - id: synth_get_euicc_challenge_response
+    family: rsp
+    schema: GSMA_SGP_22_v3_1
+    object: GetEuiccChallengeResponse
+    template: templates/GetEuiccChallengeResponse.asn1
+
+  - id: synth_cancel_session_request
+    family: rsp
+    schema: GSMA_SGP_22_v3_1
+    object: CancelSessionRequest
+    template: templates/CancelSessionRequest.asn1
+
+  - id: synth_store_metadata_minimal
+    family: rsp
+    schema: GSMA_SGP_22_v3_1
+    object: StoreMetadataRequest
+    template: templates/StoreMetadataRequest_minimal.asn1
+
+  - id: synth_profile_header
+    family: profile
+    schema: TCA_EPP_v3_3_1
+    object: ProfileHeader
+    template: templates/ProfileHeader.asn1
+
+  - id: synth_pe_end
+    family: profile
+    schema: TCA_EPP_v3_3_1
+    object: PE_End
+    template: templates/PE_End.asn1

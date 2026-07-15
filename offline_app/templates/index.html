@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASN1 Play — Offline</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>ASN1 Play <span class="badge">Offline</span></h1>
+      <p class="sub">
+        Encoder, Decoder &amp; Validator · GSMA SGP.22 / SGP.32 · TCA eUICC Profile Package (SAIP)
+      </p>
+      <p class="sub muted">No internet required · local schemas bundled</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Samples</h2>
+      <div class="row">
+        <select id="sampleSelect">
+          <option value="">— Select sample —</option>
+          {% for sid in sample_ids %}
+          <option value="{{ sid }}">{{ sid }}</option>
+          {% endfor %}
+        </select>
+        <button type="button" id="btnLoadSample" class="secondary">Load</button>
+        <button type="button" id="btnLoadSubmit" class="primary">Load &amp; Submit</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Input</h2>
+      <label>Input Data</label>
+      <textarea id="inputData" rows="12" spellcheck="false" placeholder="Paste HEX / ASN.1 / Base64 / text…"></textarea>
+      <div class="grid2">
+        <div>
+          <label>Input Format</label>
+          <select id="inputFormat">
+            {% for f in input_formats %}
+            <option value="{{ f }}" {% if f == 'der' %}selected{% endif %}>{{ f }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label>Output Format</label>
+          <select id="outputFormat">
+            {% for f in output_formats %}
+            <option value="{{ f }}" {% if f == 'asn1' %}selected{% endif %}>{{ f }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <label>ASN.1 Schema</label>
+          <select id="asn1Schema">
+            <option value="">— Select —</option>
+            {% for s in schemas %}
+            <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label>ASN.1 Object</label>
+          <select id="asn1Object">
+            <option value="">— Select schema first —</option>
+          </select>
+        </div>
+      </div>
+      <div class="row checks">
+        <label class="check"><input type="checkbox" id="tlv" /> TLV parsing of output</label>
+        <label class="check"><input type="checkbox" id="reparse" /> Re-parse output</label>
+      </div>
+      <div class="row">
+        <button type="button" id="btnSubmit" class="primary">Submit</button>
+        <button type="button" id="btnReset" class="secondary">Reset</button>
+        <button type="button" id="btnSwap" class="secondary">Swap I/O formats</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Output</h2>
+      <label>Output Data <span id="outLen" class="muted"></span></label>
+      <textarea id="outputData" rows="16" spellcheck="false" readonly></textarea>
+      <pre id="errorBox" class="error hidden"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Based on open-source
+      <strong>asn1Play</strong> (GPL-3.0) ·
+      <a href="https://amenitypj.in/asn1Play" target="_blank" rel="noopener">website prototype</a>
+    </p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
