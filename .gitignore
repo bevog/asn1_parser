@@ -22,3 +22,7 @@ test_cases/_source/
 .coverage
 htmlcov/
 
+
+vendor/**/__pycache__/
+**/*.pyc
+
