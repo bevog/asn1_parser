@@ -12,15 +12,34 @@ _ROOT = Path(__file__).resolve().parents[1]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from offline_app import __version__  # noqa: E402
 from offline_app.bootstrap import apply_data_paths  # noqa: E402
 from offline_app.convert_api import convert, list_objects_for_schema, list_schemas  # noqa: E402
+
+_EPILOG = """examples:
+  # Local web UI (default)
+  python -m offline_app.cli_entry --web --no-browser
+
+  # Decode AuthenticateServerResponse DER → ASN.1
+  python -m offline_app.cli_entry --cli \\
+    -i @test_cases/AuthenticateServerResponse_input.txt \\
+    --input-format der --output-format asn1 \\
+    --schema GSMA_SGP_22_v3_1 --object AuthenticateServerResponse
+
+  # List schemas / objects
+  python -m offline_app.cli_entry --list-schemas
+  python -m offline_app.cli_entry --list-objects GSMA_SGP_22_v3_1
+"""
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="Asn1Play",
         description="Offline ASN.1 Encoder / Decoder / Validator (GSMA SGP.22/32, TCA SAIP).",
+        epilog=_EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
+    p.add_argument("--version", action="version", version=f"Asn1Play offline {__version__}")
     p.add_argument("--web", action="store_true", help="Start local offline web UI (default if no convert flags).")
     p.add_argument("--cli", action="store_true", help="Force CLI convert mode.")
     p.add_argument("--no-browser", action="store_true", help="With --web, do not open a browser.")

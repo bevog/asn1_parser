@@ -11,6 +11,17 @@ Based on the open-source [asn1Play](https://github.com/impratikjaiswal/asn1Play)
 
 ## Quick start (developers)
 
+### Linux / macOS
+
+```bash
+chmod +x scripts/setup.sh
+./scripts/setup.sh
+.venv/bin/python -m offline_app.cli_entry --web
+.venv/bin/python -m pytest tests -v
+```
+
+### Windows
+
 ```powershell
 .\scripts\setup.ps1
 .\.venv\Scripts\python.exe -m offline_app.cli_entry --web
@@ -19,22 +30,32 @@ Based on the open-source [asn1Play](https://github.com/impratikjaiswal/asn1Play)
 
 ### Decode AuthenticateServerResponse (website-clean output)
 
-```powershell
-.\.venv\Scripts\python.exe -m offline_app.cli_entry --cli `
-  -i @test_cases\AuthenticateServerResponse_input.txt `
-  --input-format der --output-format asn1 `
+```bash
+.venv/bin/python -m offline_app.cli_entry --cli \
+  -i @test_cases/AuthenticateServerResponse_input.txt \
+  --input-format der --output-format asn1 \
   --schema GSMA_SGP_22_v3_1 --object AuthenticateServerResponse
 ```
 
 Output starts with `authenticateResponseOk : {` (no error banners).
 
-## Portable EXE
+Useful flags: `--list-schemas`, `--list-objects SCHEMA`, `--version`, `--json`.
+
+## Portable EXE (Windows)
 
 ```powershell
 .\packaging\build.ps1
 # then run:
 .\dist\Asn1PlayStandalone\Asn1Play.exe
 ```
+
+## Offline UI
+
+The local web UI defaults to **GSMA_SGP_22_v3_1**, filters long object lists, and supports:
+
+- **Ctrl/⌘+Enter** to submit
+- **Copy** / **Download** for output
+- Sample load from the curated `test_cases/` corpus
 
 ## Repository layout
 
@@ -44,7 +65,7 @@ Output starts with `authenticateResponseOk : {` (no error banners).
 | `vendor/playHelpers`, `vendor/tlvPlay` | Dependencies |
 | `offline_app/` | Offline web UI + CLI shell |
 | `test_cases/` | **Canonical DER/ASN.1 corpus** (RSP + Profile) |
-| `tests/` | Pytest suite (goldens, matrix, inventory) |
+| `tests/` | Pytest suite (goldens, matrix, inventory, API) |
 | `packaging/` | PyInstaller build |
 | `dist/` | Build output (not committed) |
 
@@ -59,10 +80,10 @@ All golden DER vectors live under `test_cases/` and are indexed by `test_cases/m
 
 Add new vectors: see [test_cases/README.md](test_cases/README.md).
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest tests -v
+```bash
+.venv/bin/python -m pytest tests -v
 # Profile-only (legacy path still works):
-.\.venv\Scripts\python.exe -m pytest tests/profile -v
+.venv/bin/python -m pytest tests/profile -v
 ```
 
 Coverage tiers:
@@ -70,6 +91,7 @@ Coverage tiers:
 - **A** Real goldens (including website-matched AuthenticateServer*)
 - **B** Synthetic ASN.1 encode→decode for critical PDUs without external hex
 - **C** Schema inventory: all critical RSP/Profile object names present
+- **D** Offline Flask API / CLI smoke tests
 
 ## License & attribution
 

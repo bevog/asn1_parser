@@ -13,7 +13,7 @@
       <p class="sub">
         Encoder, Decoder &amp; Validator · GSMA SGP.22 / SGP.32 · TCA eUICC Profile Package (SAIP)
       </p>
-      <p class="sub muted">No internet required · local schemas bundled</p>
+      <p class="sub muted">No internet required · local schemas bundled · Ctrl/⌘+Enter to submit</p>
     </div>
   </header>
 
@@ -21,7 +21,7 @@
     <section class="card">
       <h2>Samples</h2>
       <div class="row">
-        <select id="sampleSelect">
+        <select id="sampleSelect" aria-label="Sample">
           <option value="">— Select sample —</option>
           {% for sid in sample_ids %}
           <option value="{{ sid }}">{{ sid }}</option>
@@ -34,11 +34,11 @@
 
     <section class="card">
       <h2>Input</h2>
-      <label>Input Data</label>
+      <label for="inputData">Input Data</label>
       <textarea id="inputData" rows="12" spellcheck="false" placeholder="Paste HEX / ASN.1 / Base64 / text…"></textarea>
       <div class="grid2">
         <div>
-          <label>Input Format</label>
+          <label for="inputFormat">Input Format</label>
           <select id="inputFormat">
             {% for f in input_formats %}
             <option value="{{ f }}" {% if f == 'der' %}selected{% endif %}>{{ f }}</option>
@@ -46,7 +46,7 @@
           </select>
         </div>
         <div>
-          <label>Output Format</label>
+          <label for="outputFormat">Output Format</label>
           <select id="outputFormat">
             {% for f in output_formats %}
             <option value="{{ f }}" {% if f == 'asn1' %}selected{% endif %}>{{ f }}</option>
@@ -56,17 +56,18 @@
       </div>
       <div class="grid2">
         <div>
-          <label>ASN.1 Schema</label>
+          <label for="asn1Schema">ASN.1 Schema</label>
           <select id="asn1Schema">
             <option value="">— Select —</option>
             {% for s in schemas %}
-            <option value="{{ s }}">{{ s }}</option>
+            <option value="{{ s }}" {% if s == 'GSMA_SGP_22_v3_1' %}selected{% endif %}>{{ s }}</option>
             {% endfor %}
           </select>
         </div>
         <div>
-          <label>ASN.1 Object</label>
-          <select id="asn1Object">
+          <label for="objectFilter">ASN.1 Object</label>
+          <input type="search" id="objectFilter" placeholder="Filter objects…" autocomplete="off" />
+          <select id="asn1Object" class="object-select">
             <option value="">— Select schema first —</option>
           </select>
         </div>
@@ -80,12 +81,18 @@
         <button type="button" id="btnReset" class="secondary">Reset</button>
         <button type="button" id="btnSwap" class="secondary">Swap I/O formats</button>
       </div>
-      <p id="status" class="status"></p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
 
     <section class="card">
-      <h2>Output</h2>
-      <label>Output Data <span id="outLen" class="muted"></span></label>
+      <div class="card-head">
+        <h2>Output</h2>
+        <div class="row tight">
+          <button type="button" id="btnCopy" class="secondary" disabled>Copy</button>
+          <button type="button" id="btnDownload" class="secondary" disabled>Download</button>
+        </div>
+      </div>
+      <label for="outputData">Output Data <span id="outLen" class="muted"></span></label>
       <textarea id="outputData" rows="16" spellcheck="false" readonly></textarea>
       <pre id="errorBox" class="error hidden"></pre>
     </section>
