@@ -41,6 +41,10 @@ def create_app() -> Flask:
             sample_ids=list(samples.keys()),
         )
 
+    @app.get("/api/health")
+    def api_health():
+        return jsonify({"ok": True, "service": "asn1play-offline"})
+
     @app.get("/api/schemas")
     def api_schemas():
         return jsonify(list_schemas())

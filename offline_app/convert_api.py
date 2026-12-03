@@ -146,6 +146,14 @@ def convert(
         "asn1_object": asn1_object,
     }
 
+    if input_data is None or not str(input_data).strip():
+        return {
+            "ok": False,
+            "output": "",
+            "error": "Input data is empty.",
+            **base,
+        }
+
     asn1_element = None
     if schema or asn1_object:
         schema_obj = None
